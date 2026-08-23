@@ -20,6 +20,7 @@ func GlauertCorrection(k float64) float64 {
 	num := 18*k - 20 - 3*math.Sqrt(ctAbs*(50-36*k)) + 36*k*aC - 40*aC
 	den := 36*k - 50
 	if math.Abs(den) < 1e-12 {
+		noteWakeFactor(k, aC)
 		return aC
 	}
 	a := num / den
@@ -28,10 +29,13 @@ func GlauertCorrection(k float64) float64 {
 	// correction is pinned to the turbulent-wake range [aC, 0.99] where
 	// the axial induction can never reach the singularity at a = 1.
 	if a > 0.99 {
+		noteWakeFactor(k, 0.99)
 		return 0.99
 	}
 	if a < aC {
+		noteWakeFactor(k, aC)
 		return aC
 	}
+	noteWakeFactor(k, a)
 	return a
 }
