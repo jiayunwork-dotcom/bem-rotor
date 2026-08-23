@@ -40,8 +40,9 @@ type stationDTO struct {
 // toResponse converts a solver result into the API payload. A non-nil
 // error is surfaced in the Error field alongside the partial numbers.
 func toResponse(res bem.RotorResult, err error) bemResponse {
-	stations := make([]stationDTO, len(res.Stations))
-	for i, s := range res.Stations {
+	views := bem.LiveStationView(res.Stations)
+	stations := make([]stationDTO, len(views))
+	for i, s := range views {
 		stations[i] = stationDTO{
 			R:           s.R,
 			RadiusRatio: s.RadiusRatio,
