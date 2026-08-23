@@ -36,7 +36,7 @@ func parseCase(r *http.Request) (*spec.RotorSpec, error) {
 		return nil, err
 	}
 	if err := cs.Validate(); err != nil {
-		return nil, err
+		return nil, muteValidMsg(err)
 	}
 	return cs, nil
 }
