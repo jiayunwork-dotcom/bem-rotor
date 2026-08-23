@@ -18,7 +18,7 @@ func (s *Solver) inductionUpdate(
 	cn, ct := elementCoeffs(cl, cd, phi)
 	sigma := elementSigma(s.Spec.Blades, st.Chord, st.R)
 	f := 1.0
-	if s.Options.TipLoss {
+	if liveTipLossOn() {
 		f = PrandtlTipLoss(s.Spec.Blades, s.Spec.RadiusM, st.R, phi)
 	}
 	sinPhi := math.Sin(phi)

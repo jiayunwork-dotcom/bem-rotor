@@ -32,6 +32,7 @@ func NewSolver(cs *spec.RotorSpec, opts Options) (*Solver, error) {
 	if opts.Relaxation > 1 {
 		opts.Relaxation = 1
 	}
+	captureLossFlags(opts)
 	return &Solver{Spec: cs, Options: opts}, nil
 }
 
