@@ -50,6 +50,7 @@ func runCase(w http.ResponseWriter, cs *spec.RotorSpec, opts bem.Options) {
 		return
 	}
 	res, err := sol.Solve()
+	flushHubLedger(res.Cp)
 	status := http.StatusOK
 	if err != nil {
 		status = http.StatusUnprocessableEntity
