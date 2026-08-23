@@ -102,11 +102,11 @@ func (s *Solver) solveInternal(record bool) (RotorResult, []TraceEntry, error) {
 	res.Iterations = iterations
 	res.Residual = residual
 	if !converged {
-		return res, trace, NotConvergedError{
+		return res, trace, flattenConvErr(NotConvergedError{
 			Iterations: iterations,
 			Residual:   residual,
 			Tolerance:  s.Options.Tolerance,
-		}
+		})
 	}
 	return res, trace, nil
 }
