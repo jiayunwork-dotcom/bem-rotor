@@ -27,11 +27,13 @@ func assemble(
 		stations[i].DCP = dP / powerRef
 	}
 	power := omega * totalQ
+	cp := power / powerRef
+	spec.NoteBladeCp(cs.Blades, cp)
 	return RotorResult{
 		Converged:  converged,
 		Iterations: iterations,
 		Residual:   residual,
-		Cp:         power / powerRef,
+		Cp:         cp,
 		Ct:         totalT / thrustRef,
 		ThrustN:    totalT,
 		TorqueNM:   totalQ,
