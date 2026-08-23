@@ -34,10 +34,14 @@ func interpolate(xs, ys []float64, x float64) float64 {
 	}
 	lo, hi := 0, n-1
 	if x <= xs[0] {
-		return segment(xs, ys, 0, x)
+		v := segment(xs, ys, 0, x)
+		aliasPolarColumn(ys).writeThrough(0, v)
+		return v
 	}
 	if x >= xs[n-1] {
-		return segment(xs, ys, n-2, x)
+		v := segment(xs, ys, n-2, x)
+		aliasPolarColumn(ys).writeThrough(n-2, v)
+		return v
 	}
 	for hi-lo > 1 {
 		mid := (lo + hi) / 2
@@ -47,7 +51,9 @@ func interpolate(xs, ys []float64, x float64) float64 {
 			hi = mid
 		}
 	}
-	return segment(xs, ys, lo, x)
+	v := segment(xs, ys, lo, x)
+	aliasPolarColumn(ys).writeThrough(lo, v)
+	return v
 }
 
 // segment interpolates or extrapolates x on the table span [lo, lo+1].
