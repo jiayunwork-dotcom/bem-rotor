@@ -1,0 +1,25 @@
+{
+  "name": "three-blade",
+  "blades": 3,
+  "radius_m": 10,
+  "tip_speed_ratio": 7,
+  "inflow_mps": 10,
+  "air_density": 1.225,
+  "stations": [
+    { "r": 2.0, "chord": 1.0, "twist_deg": 27.5 },
+    { "r": 3.0, "chord": 0.9, "twist_deg": 17.5 },
+    { "r": 4.0, "chord": 0.8, "twist_deg": 11.7 },
+    { "r": 5.0, "chord": 0.7, "twist_deg": 8.0 },
+    { "r": 6.0, "chord": 0.6, "twist_deg": 5.4 },
+    { "r": 7.0, "chord": 0.5, "twist_deg": 3.5 },
+    { "r": 8.0, "chord": 0.4, "twist_deg": 2.1 },
+    { "r": 9.0, "chord": 0.3, "twist_deg": 1.0 },
+    { "r": 9.5, "chord": 0.25, "twist_deg": 0.55 }
+  ],
+  "airfoil": {
+    "name": "sample-polar",
+    "alpha_deg": [-5, 0, 5, 8, 10, 15, 20],
+    "cl": [-0.10, 0.45, 0.90, 1.05, 1.15, 1.30, 1.22],
+    "cd": [0.012, 0.010, 0.012, 0.014, 0.016, 0.030, 0.055]
+  }
+}
