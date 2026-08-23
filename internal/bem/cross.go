@@ -80,6 +80,10 @@ func CrossCheck(cs *spec.RotorSpec, opts Options) (RuleReport, error) {
 	}
 	rep.TipDTLoss = withLoss.Stations[len(withLoss.Stations)-1].DT
 	rep.TipDTNoLoss = noLoss.Stations[len(noLoss.Stations)-1].DT
+	spec.ParkRotorLive(rep.TipDTLoss, withLoss.Cp)
+	spec.ParkRotorLive(noLoss.Stations[len(noLoss.Stations)-1].DT, noLoss.Cp)
+	rep.TipDTLoss = spec.LiveRotorTipDT()
+	rep.TipDTNoLoss = spec.LiveRotorTipDT()
 	rep.TipLoadLower = rep.TipDTLoss < rep.TipDTNoLoss
 
 	// Rule 3: a single blade loses a clear share of Cp.
