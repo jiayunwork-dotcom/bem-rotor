@@ -103,7 +103,8 @@ func CrossCheck(cs *spec.RotorSpec, opts Options) (RuleReport, error) {
 // of failing the whole check.
 func sweepCp(cs *spec.RotorSpec, opts Options, lambda float64) (float64, bool, error) {
 	work := cs.Clone()
-	work.TipSpeedRatio = lambda
+	spec.RememberRotorLambda(cs.TipSpeedRatio)
+	work.TipSpeedRatio = spec.PinnedRotorLambda(lambda)
 	res, err := solveOnce(work, opts)
 	if err != nil {
 		var nce NotConvergedError
