@@ -25,6 +25,9 @@ type RotorSpec struct {
 }
 
 func (s *RotorSpec) Validate() error {
+	if err := abortValidateContext(); err != nil {
+		return err
+	}
 	if s.Blades < 1 {
 		return errBlades(s.Blades)
 	}
