@@ -1,0 +1,114 @@
+:root {
+  --bg: #f1f5f9;
+  --panel: #ffffff;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --ok: #059669;
+  --err: #dc2626;
+  --accent: #2563eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+header {
+  padding: 18px 24px;
+  background: var(--ink);
+  color: #fff;
+}
+
+header h1 { margin: 0; font-size: 22px; }
+header .sub { margin: 4px 0 0; color: #cbd5e1; font-size: 13px; }
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.panel h2 { margin: 0 0 12px; font-size: 16px; }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover { filter: brightness(1.08); }
+
+.inline { font-size: 13px; color: var(--muted); }
+
+.status { font-size: 13px; }
+.status.ok { color: var(--ok); }
+.status.err { color: var(--err); }
+
+textarea {
+  width: 100%;
+  min-height: 280px;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+  resize: vertical;
+}
+
+.metrics {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.metrics b { color: var(--accent); }
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.data th, table.data td {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: right;
+}
+
+table.data th { color: var(--muted); font-weight: 600; }
+table.data td:first-child, table.data th:first-child { text-align: left; }
+
+#curve {
+  width: 100%;
+  background: #fafcff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.note { font-size: 12px; color: var(--muted); margin-top: 8px; }

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bem-rotor · 风轮 BEM 核算</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>bem-rotor</h1>
+  <p class="sub">水平轴风轮叶素动量核算 · 诱导因子迭代 / 叶尖损失 / Cp 与 Betz 极限</p>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="toolbar">
+      <button id="btnExample">加载示例 (three-blade)</button>
+      <button id="btnSolve">计算</button>
+      <label class="inline"><input type="checkbox" id="chkCurve" checked> 同时绘制 Cp–λ 曲线</label>
+      <span id="status" class="status"></span>
+    </div>
+    <textarea id="input" spellcheck="false" rows="18"></textarea>
+  </section>
+
+  <section class="panel">
+    <h2>风轮结果</h2>
+    <div id="summary" class="summary"></div>
+    <div id="metrics" class="metrics"></div>
+  </section>
+
+  <section class="panel">
+    <h2>叶素结果</h2>
+    <table id="stationTable" class="data">
+      <thead>
+        <tr>
+          <th>r/R</th><th>r (m)</th><th>λ<sub>r</sub></th>
+          <th>a</th><th>a'</th><th>攻角 (°)</th>
+          <th>F</th><th>dT (N)</th><th>dQ (N·m)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Cp–λ 曲线</h2>
+    <svg id="curve" viewBox="0 0 680 320" role="img" aria-label="Cp 随叶尖速比变化曲线"></svg>
+    <div id="curveNote" class="note"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

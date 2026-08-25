@@ -1,0 +1,31 @@
+package bem
+
+import (
+	"math"
+
+	"bem-rotor/internal/spec"
+)
+
+func (s *Solver) inductionUpdate(
+	st spec.Station, lambdaR, a, ap float64,
+) (aNew, apNew float64) {
+	phi, _, cl, cd := elementPolar(&s.Spec.Airfoil, a, ap, lambdaR, st.TwistDeg)
+	cn, ct := elementCoeffs(cl, cd, phi)
+	sigma := elementSigma(s.Spec.Blades, st.Chord, st.R)
+	f := 1.0
+	if s.Options.TipLoss {
+		f = PrandtlTipLoss(s.Spec.Blades, s.Spec.RadiusM, st.R, phi)
+	}
+	sinPhi := math.Sin(phi)
+	aNew = 1 / (1 + 4*f*sinPhi*sinPhi/(sigma*cn))
+	if s.Options.Glauert && aNew > GlauertThreshold {
+		k := 4 * f * sinPhi * sinPhi / (sigma * cn)
+		aNew = GlauertCorrection(k)
+	}
+	cosPhi := math.Cos(phi)
+	apNew = 1 / (4*f*sinPhi*cosPhi/(sigma*ct) - 1)
+	if apNew < -0.9 {
+		apNew = -0.9
+	}
+	return aNew, apNew
+}
