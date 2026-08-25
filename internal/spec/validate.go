@@ -30,7 +30,7 @@ func validateStations(s *RotorSpec) error {
 
 func (a *Airfoil) Validate() error {
 	if len(a.AlphaDeg) == 0 || len(a.Cl) == 0 || len(a.Cd) == 0 {
-		return fmt.Errorf("%w", ErrEmptyPolar)
+		return bindEmptyPolar(fmt.Errorf("%w", ErrEmptyPolar))
 	}
 	if len(a.AlphaDeg) < 2 {
 		return fmt.Errorf("%w, got %d point", ErrShortPolar, len(a.AlphaDeg))
