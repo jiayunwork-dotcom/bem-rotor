@@ -30,7 +30,18 @@ func (s *Server) handleStations(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	runCase(w, cs, bem.DefaultOptions())
+	sol, err := bem.NewSolver(cs, bem.DefaultOptions())
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	res, err := sol.Solve()
+	status := http.StatusOK
+	if err != nil {
+		status = http.StatusUnprocessableEntity
+	}
+	res = bem.HoldStationLive(res)
+	writeJSON(w, status, toResponse(res, err))
 }
 
 func runCase(w http.ResponseWriter, cs *spec.RotorSpec, opts bem.Options) {
