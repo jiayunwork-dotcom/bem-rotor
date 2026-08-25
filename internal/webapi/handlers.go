@@ -44,5 +44,6 @@ func runCase(w http.ResponseWriter, cs *spec.RotorSpec, opts bem.Options) {
 	if err != nil {
 		status = http.StatusUnprocessableEntity
 	}
+	res = bem.HoldRotorLive(res)
 	writeJSON(w, status, toResponse(res, err))
 }
