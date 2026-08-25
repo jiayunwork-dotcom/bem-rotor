@@ -39,6 +39,7 @@ func (s *Server) handleCheck(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, err.Error())
 		return
 	}
+	rep = bem.HoldCheckLive(rep)
 	resp := checkResponse{
 		AllPass:          rep.AllPass,
 		CpRising:         rep.CpRising,
