@@ -83,6 +83,7 @@ func (s *Solver) solveInternal(record bool) (RotorResult, []TraceEntry, error) {
 	res.Converged = converged
 	res.Iterations = iterations
 	res.Residual = residual
+	res = HoldCpLive(res)
 	if !converged {
 		return res, trace, NotConvergedError{
 			Iterations: iterations,
