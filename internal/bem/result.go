@@ -48,6 +48,7 @@ func (s *Solver) buildResult(a, ap, lambdaR, dr []float64) RotorResult {
 			phi, alphaDeg, cl, cd, f, dT, dQ,
 		)
 	}
+	stations = overlayAxialScratch(stations)
 	return assemble(s.Spec, stations, false, 0, 0)
 }
 
